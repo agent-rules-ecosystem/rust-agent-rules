@@ -61,7 +61,7 @@ Cuando el usuario escribe **"ejecuta .agents"** (o variante como "corre .agents"
 > **Regla de Ahorro de Tokens**: El agente **nunca** carga el directorio `overview/` completo de una vez. Sigue este orden estricto para minimizar consumo:
 
 1. **Capa 1 — Índice**: Cargar solo `overview/session.md` + `overview/work.md` (índice maestro de IDs y estados). Suficiente para responder "¿en qué estamos?".
-2. **Capa 2 — Categoría**: Si la tarea activa lo requiere, cargar el archivo de categoría correspondiente: `overview/work/tasks.md` (tarea activa) **o** `overview/work/deuda_tecnica.md` **o** `overview/work/pendientes.md`. No los tres a la vez.
+2. **Capa 2 — Categoría**: Si la tarea activa lo requiere, cargar el archivo de categoría correspondiente: `overview/work/tasks.md` (tarea activa) **o** `overview/work/deuda_tecnica.md` **o** `overview/work/pendientes.md`. No los tres a la vez. **Excepción**: durante `$boot` (Paso 10) y `$close` se leen secuencialmente los tres solo para producir la síntesis/reporte, sin retenerlos juntos en contexto.
 3. **Capa 3 — Nodo Específico**: Solo si el trabajo lo exige, cargar archivos de arquitectura (`overview/architecture/`) o skill reports (`overview/work/skill/`). Cargar únicamente el subdocumento del módulo o skill relevante, no toda la carpeta.
 
 > **Regla de Confianza en la Carga**: Si un archivo de `overview/` tiene campo `Confianza: baja` o `no_verificada`, el agente debe notificarlo antes de actuar sobre esa información y priorizar verificación.
@@ -81,6 +81,8 @@ Cuando el usuario escribe **"ejecuta .agents"** (o variante como "corre .agents"
 - Reportar: `Sesión cerrada con sincronización automática de rastreadores. Próximo: [nodo]. Estado: [verificado/no verificado/no aplica].`
 
 ## Handoff de Agente
+
+> **Campos de firma**: `Agente:` = último agente que cerró la sesión; `Agente que reanuda:` = agente actual. Al terminar el handoff, el agente actual escribe su firma en `Agente:` y deja `Agente que reanuda:` vacío para el siguiente.
 
 Cuando el `Agente:` en `overview/session.md` difiere del modelo actual:
 1. Revisar `## Cambios` y `## Reanudar` de `session.md` y el estado abierto en `overview/work.md`.
