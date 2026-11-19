@@ -1,8 +1,10 @@
-# Adaptadores de Agente de IA — rust-agent-rules
+# Adaptadores por Entorno de IA
 
-Índice de adaptadores de integración para diferentes plataformas y entornos de desarrollo:
+Este directorio contiene las configuraciones de integración rápida para diferentes agentes e IDEs:
 
-- `GEMINI.md`: Directiva de inicialización para Google Gemini y Antigravity.
-- `CLAUDE.md`: Directiva de inicialización para Anthropic Claude.
-- `AGENTS.md`: Directiva universal compatible con OpenAI / Codex.
-- `cursor-rule.mdc`: Regla de integración en formato Cursor IDE (.cursorrules / MDC).
+| Adaptador | Entorno Target | Descripción |
+|---|---|---|
+| `GEMINI.md` | Google Gemini / Antigravity | Instrucción de arranque para Gemini / Antigravity |
+| `CLAUDE.md` | Anthropic Claude | Instrucción de arranque para Claude / Claude Code |
+| `AGENTS.md` | Codex / Universal | Instrucción universal de arranque agéntico |
+| `cursor-rule.mdc` | Cursor IDE | Regla `.cursorrules` para Cursor IDE |

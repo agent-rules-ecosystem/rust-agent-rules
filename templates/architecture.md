@@ -8,6 +8,6 @@ graph TD
 ```
 
 ## Subdocumentos de Arquitectura (Spoke)
-- [Mapa de Rutas](overview/architecture/routes_map.md)
-- [Flujo de Datos](overview/architecture/core/data_flow.md)
-- [Reglas de Importación](overview/architecture/core/import_rules.md)
+- [Mapa de Rutas](./architecture/routes_map.md)
+- [Flujo de Datos](./architecture/core/data_flow.md)
+- [Reglas de Importación](./architecture/core/import_rules.md)

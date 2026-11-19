@@ -20,7 +20,7 @@ rust-agent-rules/
 ├── core/                   ← Motor operativo de gobernanza
 │   ├── brain.md            ← Lógica de decisión, handoffs y triaje
 │   ├── commands.md         ← Comandos con prefijo $ ($boot, $work, $archi, $close, etc.)
-│   ├── communication.md    ← Modo Cavernícola y reglas de ahorro de tokens
+│   ├── communication.md    ← Modo Lacónico y reglas de ahorro de tokens
 │   ├── learning_protocol.md← Protocolo de 3 Vías y Filtro Agnóstico
 │   └── path_map.md         ← Mapa canónico de rutas Rust (Cargo workspace, src/lib.rs, src/main.rs)
 ├── knowledge/              ← Guías técnicas Rust (Ownership, Async Tokio, Testing/Clippy)

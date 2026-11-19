@@ -1,14 +1,17 @@
-# Sesión Activa
+# Sesión actual
 
-**Agente**: [Pendiente]
-**Modo**: normal
-**Estado**: inicio
+- Fecha: YYYY-MM-DD
+- Agente: [Proveedor Modelo] — ver formato en `core/communication.md`
+- Modo: `laconico` | `detallado` *(por defecto: `laconico`)*
+- Nodo activo: [id de `overview/trackers/progress.md`]
+- Estado validación: `verificado` | `no verificado` | `no aplica`
 
-## 📌 Contexto de la Sesión
-- Proyecto en Rust inicializado.
+## Cambios
 
-## 📝 Cambios en esta sesión
-- Bootstrap de gobernanza e infraestructura de control inicializado.
+- Cambio breve.
 
-## 🔄 Reanudar en la próxima sesión
-- Ejecutar `$work` o `$archi` para comenzar el mapeo y desarrollo.
+## Reanudar
+
+- Siguiente nodo/tarea: [id]
+- Agente que reanuda: [dejar en blanco; rellenar al retomar sesión]
+- Contexto crítico: [máx 2 líneas con lo que el Agente entrante DEBE saber antes de tocar código]

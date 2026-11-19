@@ -1,10 +1,29 @@
-# Registro Vivo de Comandos del Proyecto
+# ⚡ Comandos Disponibles en Este Proyecto
 
-| Comando | Origen | Descripción |
-|---|---|---|
-| `$boot` | Core (`rust-agent-rules`) | Bootstrap completo del proyecto Rust |
-| `$status` | Core (`rust-agent-rules`) | Diagnóstico compacto de sesión |
-| `$work` | Core (`rust-agent-rules`) | Registro de tarea o bug con auto-sincronización |
-| `$archi` | Core (`rust-agent-rules`) | Auditoría y modularización de arquitectura Hub & Spoke |
-| `$learn` | Core (`rust-agent-rules`) | Registro de aprendizaje candidato |
-| `$close` | Core (`rust-agent-rules`) | Cierre de sesión con verificación de tests (`cargo test`) |
+> **Generado automáticamente durante `$boot`.**
+> Este archivo es una **copia de referencia** — no editar manualmente.
+> Fuente de verdad: `.agents/core/commands.md` y `.skill/[nombre-skill]/core/commands.md`.
+
+---
+
+## 🧠 Comandos del Core (`.agents/`)
+
+| Comando | Acción |
+|---|---|
+| `$boot` | Bootstrap completo del proyecto |
+| `$status` | Mostrar estado actual en resumen |
+| `$work [descripción]` | Registrar nueva tarea o bug |
+| `$archi` | Actualizar arquitectura viva (diagramas Mermaid) |
+| `$learn [texto]` | Registrar aprendizaje general en `overview/learning.md` |
+| `$learnagnostico [texto]` | Abstraer a términos genéricos antes de registrar |
+| `$learnskill [skill] [texto]` | Registrar propuesta de mejora para una skill en `overview/learning.md` |
+| `$revlearnskill` | Clasificar propuestas `[nombre-skill]` en el governing repo (`*-agent-rules`) |
+| `$laconico` | Activar o reforzar el Modo Lacónico (por defecto) |
+| `$modo:detallado` | Activar explicaciones técnicas paso a paso sin relleno |
+| `$close` | Protocolo de cierre de sesión con sincronización de rastreadores |
+
+---
+
+<!-- SKILLS_START -->
+<!-- Las secciones de skills se agregan automáticamente durante $boot si hay submódulos en .skill/ -->
+<!-- SKILLS_END -->
