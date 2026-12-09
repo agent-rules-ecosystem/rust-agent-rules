@@ -32,11 +32,14 @@ rust-agent-rules/
 
 ## ⚡ Comandos Principales
 
-- `$boot`: Inicializa la sesión, ejecuta el scaffold de `overview/`, audita linters (`cargo clippy`, `cargo check`) y líneas de código (>250L).
+- `$boot`: Inicializa la sesión, ejecuta el scaffold de `overview/`, audita líneas de código (>250L) y genera `overview/work_review.md`.
+- `$status`: Diagnóstico compacto del estado actual del sistema.
 - `$work [descripción]`: Registra una nueva tarea/bug con sincronización simultánea en `overview/`.
 - `$archi`: Audita y modulariza la arquitectura viva del proyecto bajo el estándar Hub & Spoke (`ARCHITECTURE_STANDARD.md`).
-- `$status`: Diagnóstico compacto del estado actual del sistema.
-- `$close`: Valida los tests (`cargo test`), ejecuta `cargo clippy`, actualiza rastreadores y cierra la sesión.
+- `$learn [<skill>] [texto]`: Registra aprendizajes agnósticos (generales o de skill) en `overview/learning.md`.
+- `$revlearn`: Audita y clasifica propuestas en `overview/learning.md` dentro del governing repo (`*-agent-rules`).
+- `$modo [laconico|detallado]`: Cambia el modo de comunicación (`laconico` por defecto).
+- `$close`: Valida compilación, tests, formato y lints (`cargo check`, `cargo test`, `cargo fmt`, `cargo clippy`), sincroniza rastreadores y cierra la sesión.
 
 ---
 

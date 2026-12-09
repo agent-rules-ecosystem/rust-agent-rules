@@ -8,7 +8,7 @@
 | Router | `.agents/AGENTS.md` | Obligatoria |
 | Brain | `.agents/core/brain.md` | Obligatoria |
 | Comandos | `.agents/core/commands.md` | Obligatoria |
-| Protocolo Learning | `.agents/core/learning_protocol.md` | `$learn` / Auditoría |
+| Protocolo Learning | `.agents/core/learning_protocol.md` | `$learn` / `$revlearn` |
 | Catálogo de Skills | `.agents/skills/README.md` | Bajo demanda |
 | Adaptadores (Codex / Cursor / etc) | `.agents/adapters/` (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `cursor-rule.mdc`, `README.md`) | Al instalar |
 | Estructura Rust / Ownership & Lifetimes | `.agents/knowledge/rust_ownership_borrowing.md` | Discovery |

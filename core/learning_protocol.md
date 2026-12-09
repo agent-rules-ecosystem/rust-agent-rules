@@ -15,52 +15,40 @@
 
 ## ⚡ Comandos del Protocolo de Aprendizaje
 
-### `$learn [texto]`
-**Propósito**: Registrar un aprendizaje general candidato (agnóstico de skill) desde cualquier proyecto.
+### `$learn [<skill>] [texto]`
+**Propósito**: Registrar en `overview/learning.md` un aprendizaje general o una propuesta orientada a una skill específica, **siempre** aplicando el **Filtro Agnóstico** y **sin tocar `.skill/` ni `.agents/` bajo ninguna circunstancia**.
 
 **Protocolo**:
-1. Validar texto con el **Filtro Agnóstico** (`brain.md`): abstraer código, nombres de módulos y rutas específicas. Si contiene código, convertir a principio de arquitectura.
-2. Agregar en `overview/learning.md` bajo `## 📌 Propuestas de mejora`:
-   ```
-   - propuesta en términos agnósticos de arquitectura...
-   ```
-3. Si el archivo no existe, crearlo desde `templates/learning.md`.
-4. Confirmar: `Aprendizaje registrado en overview/learning.md.`
+1. Validar y abstraer el texto con el **Filtro Agnóstico**: eliminar código, nombres de módulos y rutas específicas del proyecto; convertir a principio general o de arquitectura.
+2. **Enrutamiento**:
+   - **General (sin `<skill>`)**: agregar bajo `## 📌 Propuestas de mejora`:
+     ```
+     - propuesta en términos agnósticos de arquitectura...
+     ```
+   - **Skill específica (con `<skill>`, ej. `$learn [nombre-skill] texto` o `$learn nombre-skill: texto`)**: distinguir si es transversal o específica de dominio y agregar con la **convención de etiquetado obligatoria**:
+     ```
+     - [nombre-skill] propuesta de mejora en términos agnósticos...
+     ```
+3. Si `overview/learning.md` no existe, crearlo desde `templates/learning.md`.
+4. Confirmar: `Aprendizaje registrado en overview/learning.md.` (o `Propuesta para [nombre-skill] registrada en overview/learning.md.`).
 
 ---
 
-### `$learnskill [nombre-skill] [texto]`
-**Propósito**: Registrar en `overview/learning.md` una propuesta de mejora orientada a una skill específica, **sin tocar `.skill/` ni `.agents/` bajo ninguna circunstancia**.
-
-**Protocolo**:
-1. Identificar el nombre de la skill (ej: `i18n-agent-skill`, `monitoring-agent-skill`). **Enrutamiento por Filtro Agnóstico**: distinguir si la skill que genera el hallazgo es transversal (infraestructura, seguridad, monitoreo) o específica de framework/dominio para enrutar la propuesta al repositorio canónico correcto.
-2. Agregar en `overview/learning.md` bajo `## 📌 Propuestas de mejora` con la **convención de etiquetado obligatoria**:
-   ```
-   - [nombre-skill] propuesta de mejora en términos descriptivos...
-   ```
-   Ejemplos:
-   ```
-   - [i18n-agent-skill] Agregar soporte para idioma PT-BR en la cascada de fallback.
-   - [monitoring-agent-skill] El comando $monitor:audit no detecta módulos sin barrel export.
-   ```
-3. Confirmar: `Propuesta para [nombre-skill] registrada en overview/learning.md.`
-
----
-
-### `$revlearnskill`
-**Propósito**: Revisar y clasificar las propuestas etiquetadas `[nombre-skill]` dentro del `overview/learning.md` del **governing repo** (`*-agent-rules`). **Solo se ejecuta durante el `$boot` del repositorio oficial de gobernanza**.
+### `$revlearn`
+**Propósito**: Revisar y clasificar **todas** las propuestas (generales del core y etiquetadas `[nombre-skill]`) dentro de `overview/learning.md` del **governing repo** (`*-agent-rules`). **Solo se ejecuta durante el `$boot` o revisión del repositorio oficial de gobernanza**.
 
 **Todo el resultado de esta revisión queda en `overview/learning.md`. El agente no toca ningún otro repositorio ni submódulo.**
 
 **Protocolo**:
 1. Leer `overview/learning.md` del governing repo.
-2. Para cada bullet `- [nombre-skill]` en `## 📌 Propuestas de mejora`:
+2. Para cada bullet en `## 📌 Propuestas de mejora` (general o `- [nombre-skill]`):
+   - Validar Filtro Agnóstico + Evaluación de 3 Vías.
    - ✅ **Aplicada**: La mejora ya fue documentada o incorporada → mover a `## 📜 Histórico de mejoras aplicadas` con fecha.
    - ❌ **Rechazada**: Es demasiado específica, viola el Filtro Agnóstico o no aplica → eliminar con nota de razón al final de la línea.
    - ⏳ **Pendiente**: Válida y aún no incorporada → conservar en `## 📌 Propuestas de mejora`.
-3. Confirmar: `$revlearnskill completado. [N] aplicadas al Histórico, [N] pendientes, [N] rechazadas.`
+3. Confirmar: `$revlearn completado. [N] aplicadas al Histórico, [N] pendientes, [N] rechazadas.`
 
-> **Nota**: El agente documenta en `overview/learning.md`. La incorporación física de una mejora a la skill canónica la realiza el **mantenedor del repositorio** en el repo oficial de la skill — no el agente desde el proyecto.
+> **Nota**: El agente documenta en `overview/learning.md`. La incorporación física de una mejora a una skill externa la realiza el **mantenedor del repositorio** en el repo oficial de la skill — no el agente desde el proyecto.
 
 ---
 
@@ -86,8 +74,8 @@
 
 ```mermaid
 graph TD
-    A["Proyecto Cliente"] -- "$learn / $learnskill" --> B["overview/learning.md\n## 📌 Propuestas de mejora"]
-    B -- "$revlearnskill\n(solo en governing repo *-agent-rules)" --> C{"Clasificación"}
+    A["Proyecto Cliente"] -- "$learn [<skill>]" --> B["overview/learning.md\n## 📌 Propuestas de mejora"]
+    B -- "$revlearn\n(solo en governing repo *-agent-rules)" --> C{"Clasificación"}
     C -- "✅ Aplicada" --> D["overview/learning.md\n## 📜 Histórico de mejoras aplicadas"]
     C -- "❌ Rechazada" --> E["Eliminada con nota de razón"]
     C -- "⏳ Pendiente" --> B

@@ -4,6 +4,9 @@
 
 1. **Modularización Segura con Re-exportación Retrocompatible (`<250L`)**:
    - Al dividir archivos monolíticos (`>250L`), transformar el archivo maestro en un *barrel export* (o fachada) que re-exporte los submódulos extraídos, preservando los contratos de importación sin refactors en cascada. Validar atómicamente con análisis estático antes de avanzar.
+   - **Estructura Rust 2018+ (sin `mod.rs`)**: Preferir `<modulo>.rs` + `<modulo>/<submodulo>.rs` respetando el orden de `mod` del proyecto; los submódulos acceden a privados del padre vía `super::` sin relajar visibilidad pública.
+   - **Visibilidad al extraer helpers**: Si hermanos del padre consumían un ítem `pub(super)` del archivo original, al moverlo a un submódulo usar `pub(in crate::<ruta_padre>)` para reexportarlo sin abrirlo a `pub(crate)`.
+   - *Edge case (`#[path]`)*: Si el padre importa `<modulo>.rs` con `#[path = "..."]`, sus submódulos en `<modulo>/<submodulo>.rs` también requieren `#[path = "<modulo>/<submodulo>.rs"]` explícito.
 2. **Principio de Parquedad en Gestión de Estado**:
    - Antes de reportar como deuda técnica la ausencia de gestores de estado complejos, verificar si los mecanismos reactivos nativos del entorno resuelven el flujo con claridad y sin sobreingeniería.
 3. **Inicialización Perezosa (*Lazy Loading*) en Navegación y Módulos**:
